@@ -1,12 +1,13 @@
+using Newtonsoft.Json;
 namespace HomeWork31;
 
 public class TaskList
 {
-    public List<Task> Tasks { get; private set; } = [];
+    public List<Task>? Tasks { get; private set; } = [];
 
     public void AddTask(Task task)
     {
-        Tasks.Add(task);
+        Tasks?.Add(task);
         SaveTasksToFile();
     }
 
@@ -14,7 +15,7 @@ public class TaskList
     {
         if (task.State == TaskState.New)
         {
-            Tasks.Remove(task);
+            Tasks?.Remove(task);
             SaveTasksToFile();
         }
         else
@@ -45,7 +46,7 @@ public class TaskList
     public void DisplayTasks()
     {
         Console.Clear();
-        foreach (var task in Tasks)
+        foreach (var task in Tasks!)
         {
             if (task.DueDate < DateTime.Now)
             {
