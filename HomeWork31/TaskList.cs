@@ -1,15 +1,16 @@
 using Newtonsoft.Json;
+
 namespace HomeWork31;
 
 public class TaskList
 {
-    public List<Task>? Tasks { get; private set; } = [];
-    
-    public void HighlightOverdueTasks()
+    public List<Task> Tasks { get; private set; } = [];
+
+    private void HighlightOverdueTasks()
     {
-        foreach (var task in _tasks)
+        foreach (var task in Tasks)
         {
-            if (task.DueDate < DateTime.Now)
+            if (task.DueDate < DateTime.Now && task.State != TaskState.Done)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine($"{task.Title} (просрочено)");
@@ -22,10 +23,9 @@ public class TaskList
         }
     }
 
-
     public void AddTask(Task task)
     {
-        Tasks?.Add(task);
+        Tasks.Add(task);
         SaveTasksToFile();
     }
 
@@ -33,7 +33,7 @@ public class TaskList
     {
         if (task.State == TaskState.New)
         {
-            Tasks?.Remove(task);
+            Tasks.Remove(task);
             SaveTasksToFile();
         }
         else
@@ -47,7 +47,7 @@ public class TaskList
         if (File.Exists("tasks.json"))
         {
             var jsonData = File.ReadAllText("tasks.json");
-            Tasks = JsonConvert.DeserializeObject<List<Task>>(jsonData);
+            Tasks = JsonConvert.DeserializeObject<List<Task>>(jsonData) ?? [];
         }
         else
         {
@@ -65,12 +65,12 @@ public class TaskList
     {
         Console.Clear();
         HighlightOverdueTasks();
-        foreach (var task in Tasks!)
+        foreach (var task in Tasks)
         {
-            if (task.DueDate < DateTime.Now)
+            if (task.DueDate < DateTime.Now && task.State != TaskState.Done)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
-                Console.WriteLine($"{task} - Overdue");
+                Console.WriteLine($"{task} - Просрочено");
                 Console.ResetColor();
             }
             else
