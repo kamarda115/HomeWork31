@@ -4,6 +4,24 @@ namespace HomeWork31;
 public class TaskList
 {
     public List<Task>? Tasks { get; private set; } = [];
+    
+    public void HighlightOverdueTasks()
+    {
+        foreach (var task in _tasks)
+        {
+            if (task.DueDate < DateTime.Now)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine($"{task.Title} (просрочено)");
+                Console.ResetColor();
+            }
+            else
+            {
+                Console.WriteLine(task.Title);
+            }
+        }
+    }
+
 
     public void AddTask(Task task)
     {
@@ -46,6 +64,7 @@ public class TaskList
     public void DisplayTasks()
     {
         Console.Clear();
+        HighlightOverdueTasks();
         foreach (var task in Tasks!)
         {
             if (task.DueDate < DateTime.Now)
