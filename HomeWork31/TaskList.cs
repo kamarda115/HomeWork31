@@ -4,7 +4,7 @@ namespace HomeWork31;
 
 public class TaskList
 {
-    public List<Task> Tasks { get; private set; } = [];
+    public List<Task> Tasks { get; private set; } = new();
 
     private void HighlightOverdueTasks()
     {
@@ -47,7 +47,7 @@ public class TaskList
         if (File.Exists("tasks.json"))
         {
             var jsonData = File.ReadAllText("tasks.json");
-            Tasks = JsonConvert.DeserializeObject<List<Task>>(jsonData) ?? [];
+            Tasks = JsonConvert.DeserializeObject<List<Task>>(jsonData) ?? new List<Task>();
         }
         else
         {
@@ -64,6 +64,30 @@ public class TaskList
     public void DisplayTasks()
     {
         Console.Clear();
+
+        Console.WriteLine("Choose sorting option:");
+        Console.WriteLine("1. Sort by Title");
+        Console.WriteLine("2. Sort by Creation Date");
+        Console.WriteLine("3. Sort by Priority");
+        Console.Write("Your choice: ");
+        var choice = Console.ReadLine();
+
+        switch (choice)
+        {
+            case "1":
+                Tasks = Tasks.OrderBy(t => t.Title).ToList();
+                break;
+            case "2":
+                Tasks = Tasks.OrderBy(t => t.CreationDate).ToList();
+                break;
+            case "3":
+                Tasks = Tasks.OrderBy(t => t.Priority).ToList();
+                break;
+            default:
+                Console.WriteLine("Invalid choice, displaying unsorted tasks.");
+                break;
+        }
+
         HighlightOverdueTasks();
         foreach (var task in Tasks)
         {

@@ -6,7 +6,7 @@ public class Task
     public string Description { get; set; }
     public DateTime DueDate { get; set; }
     public DateTime CreationDate { get; }
-    private TaskPriority Priority { get; set; }
+    public TaskPriority Priority { get; set; }
     public TaskState State { get; set; }
 
     public Task(string title, string description, DateTime dueDate, TaskPriority priority)
